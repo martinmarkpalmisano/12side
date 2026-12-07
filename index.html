@@ -1,1 +1,31 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>12side • Find your crew</title><link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"><link rel="stylesheet" href="style.css"></head><body><header><div class="brand">12side<span>.</span></div><button id="area" title="Demo location">📍 Gran Canaria</button></header><main id="main"></main><nav id="nav"><button data-tab="home">⌂<small>Home</small></button><button data-tab="map">◎<small>Map</small></button><button data-tab="create" class="plus">＋<small>Post</small></button><button data-tab="groups">♧<small>Groups</small></button><button data-tab="profile">◉<small>You</small></button></nav><script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script><script src="app.js"></script></body></html>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="12side-version" content="20261207-7"><title>12side • Find your crew</title><link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"><link rel="stylesheet" href="style.css?v=20261207-7"></head><body><header><div class="brand">12side<span>.</span></div><button id="area" title="Demo location">📍 Gran Canaria</button></header><main id="main"></main><nav id="nav"><button data-tab="home">⌂<small>Home</small></button><button data-tab="map">◎<small>Map</small></button><button data-tab="create" class="plus">＋<small>Post</small></button><button data-tab="groups">♧<small>Groups</small></button><button data-tab="profile">◉<small>You</small></button></nav><script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script><script src="app.js?v=20261207-7"></script><script>
+(() => {
+  const version = document.querySelector('meta[name="12side-version"]').content;
+  let checking = false, pending = false;
+  async function checkUpdate() {
+    if (checking || pending || document.visibilityState === 'hidden') return;
+    checking = true;
+    try {
+      const url = new URL('index.html', location.href);
+      url.searchParams.set('_check', Date.now());
+      const response = await fetch(url, {cache:'no-store'});
+      if (!response.ok) return;
+      const doc = new DOMParser().parseFromString(await response.text(), 'text/html');
+      const latest = doc.querySelector('meta[name="12side-version"]')?.content;
+      if (!latest || latest === version) return;
+      pending = true;
+      const notice = document.createElement('button');
+      notice.type = 'button';
+      notice.textContent = 'New version available · Update 12side';
+      notice.style.cssText = 'position:fixed;top:max(64px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);z-index:9999;background:#087f79;color:white;padding:12px 18px;border:0;border-radius:12px;box-shadow:0 3px 14px #0003;max-width:90%;width:max-content;font:inherit;';
+      notice.onclick = () => { const next = new URL(location.href); next.searchParams.set('v',latest); location.replace(next.href); };
+      document.body.appendChild(notice);
+    } catch (_) {} finally { checking = false; }
+  }
+  window.addEventListener('pageshow',checkUpdate);
+  document.addEventListener('visibilitychange',checkUpdate);
+  window.addEventListener('focus',checkUpdate);
+  setInterval(checkUpdate,60000);
+  checkUpdate();
+})();
+</script></body></html>
