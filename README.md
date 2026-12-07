@@ -1,11 +1,122 @@
-# 12side — social outdoor pilot
+# 12side
 
-A mobile-first static web prototype. No build step. Uses Leaflet and OpenStreetMap tiles via internet connection. Sample data is fictional; map coordinates are approximate and not safety guidance. Posts, photos, likes, comments, group memberships and profile are stored in the current browser using localStorage. They are NOT shared across devices or users. No real-time weather, authentication, messaging or live location tracking.
+**Find your spot. Find your crew.**
 
-## Publish on GitHub Pages
-1. Create a public repository named `12side`.
-2. Upload the contents of this folder to the repository root (index.html, style.css, app.js, README.md).
-3. Go to Settings > Pages > Build and deployment. Choose Deploy from a branch, main, / (root), and Save.
-4. Open the URL GitHub shows in Settings > Pages after deployment.
+12side is a map-first social platform for kitesurfing, surfing and wing sports. Its purpose is to help riders discover activity at nearby spots, share local conditions and connect with other riders — without needing to follow them first.
 
-For local testing, run `python -m http.server 8000` in the folder, then open http://localhost:8000. Internet is required for the map library and tiles. For a public multi-user pilot, add authentication, a shared database, image storage, moderation, and privacy controls before launch.
+[Open 12side](https://martinmarkpalmisano.github.io/12side/)
+
+<img src="12side-icon.png" alt="12side app icon" width="100">
+
+## Current release — v18 · Community Spot Mapping
+
+12side has evolved from a browser-only prototype into a shared, authenticated web application backed by Supabase. It is currently a community pilot, not a production-ready public service.
+
+### Features
+
+- **Map-first experience:** the map opens by default after login.
+- **Daily activity:** each spot displays the number of distinct riders who posted there today, using the spot's local time zone. Inactive spots remain visible with a grey zero marker. These counts are reports, not verified live presence.
+- **Spot history:** select a spot to see today's posts and previous posts; other map markers are temporarily hidden.
+- **Geographic discovery:** optional device geolocation selects the nearest supported region within 150 km, or centres the worldwide map on the user's position. Manual region selection remains available. The app does not persist device coordinates in Supabase.
+- **Sport filters:** Kitesurfing, Surfing and Wing; spot compatibility is controlled centrally in the database and enforced for new posts.
+- **Community feed:** authenticated users can share messages, optional photographs, wind speed in knots and session times, like posts and comment.
+- **Accounts:** email/password registration, email confirmation, sign-in, password recovery, automatic profile creation and session renewal handling.
+- **Community spot mapping:** users can propose a new spot by entering its details, selecting compatible sports and picking coordinates on a dedicated map showing all approved spots. Nearby spots within 500 metres trigger a duplicate warning; the user must confirm that the proposed spot is distinct.
+- **Moderation:** proposed spots remain pending until an administrator approves them. Users can view their own submission status. Approved spots become available on the next data refresh without a frontend deployment.
+- **Mobile home-screen shortcut:** branded iPhone icon and mobile-first interface. An update notice is shown when a newer frontend version is detected.
+
+## Getting started
+
+Open the [live application](https://martinmarkpalmisano.github.io/12side/), create an account, confirm your email and sign in.
+
+On iPhone, open the link in Safari, tap Share, then Add to Home Screen. On Android, open in Chrome and use the browser menu to add the site to the home screen (the exact wording depends on the browser). No app-store download is required. Internet access is required.
+
+## Geographic coverage
+
+Initial catalogue: 11 spots across two regions. The catalogue grows dynamically as community submissions are approved.
+
+| Region | Initial spots |
+| --- | --- |
+| Gran Canaria, Spain | Playa de Vargas, Pozo Izquierdo, Playa del Inglés, Las Canteras |
+| Puglia, Italy | Torre Canne, Lido Tavernese, Il Capitolo, Apani, Lendinuso, Porto Cesareo, Lizzano |
+
+Torre Canne is configured as Wing only. Other initial spots are provisionally associated with all three sports, pending local verification. Spot coordinates and sport compatibility are community information, not safety advice or confirmation of legal access.
+
+## Architecture
+
+| Layer | Technology |
+| --- | --- |
+| Frontend | HTML, CSS, vanilla JavaScript |
+| Hosting | GitHub Pages |
+| Mapping | Leaflet 1.9.4 and OpenStreetMap |
+| Authentication | Supabase Auth |
+| Database | Supabase PostgreSQL |
+| Images | Supabase Storage, private `post-images` bucket |
+| Access control | PostgreSQL Row Level Security and storage policies |
+
+The browser uses the Supabase project URL and publishable key. Never expose database passwords, secret keys or service-role credentials in frontend code. Authenticated users can read community content; writes to profiles, posts, comments and likes are restricted by ownership policies. Spot submissions are private to their author and administrators until approved. Image access uses temporary signed URLs; uploads are compressed client-side and stored in per-user folders.
+
+### Data model
+
+| Table | Purpose |
+| --- | --- |
+| `auth.users` | Authentication identities and private account information |
+| `public.profiles` | Community profiles linked to Auth UUIDs |
+| `public.sports` | Supported sport catalogue |
+| `public.spots` | Approved geographic spots, coordinates and time zones |
+| `public.spot_sports` | Many-to-many spot/sport compatibility |
+| `public.posts` | Session reports, author, spot, sport, optional photo path and wind speed |
+| `public.comments` | Post comments |
+| `public.likes` | User/post likes |
+| `public.spot_submissions` | Proposed spots and moderation status |
+
+A database trigger creates a profile when an Auth user is registered. A composite foreign key on posts enforces spot/sport compatibility for new entries. The approval function inserts the approved spot and its sport associations and updates the submission status in one transaction.
+
+### Repository structure
+
+- `index.html` — application shell, dependencies, navigation, icon references and version checker
+- `community.js` — active application logic, Supabase integration, mapping and community features
+- `style.css` — mobile-first styling
+- `12side-icon.png` — branded home-screen icon and favicon
+- `app.js` — legacy browser-only prototype, not loaded by the current application
+
+## Development and deployment
+
+No build step is required. GitHub Pages serves the root of the `main` branch. For local frontend testing, run:
+
+```bash
+python -m http.server 8000
+```
+
+Open `http://localhost:8000`. Internet access is required for Supabase, Leaflet and map tiles. Local testing currently points at the shared backend unless the configuration is changed; use a separate test project for isolated development. Authentication redirects must be explicitly configured for any additional test URL.
+
+When deploying frontend changes, update the version metadata and versioned script/style URLs in `index.html`. The current Supabase schema and policies have been configured through the SQL Editor; reproducible database migrations are not yet tracked in this repository.
+
+## Spot moderation
+
+Review pending submissions in the Supabase SQL Editor:
+
+```sql
+SELECT *
+FROM public.spot_submissions
+WHERE status = 'pending'
+ORDER BY created_at DESC;
+```
+
+After checking location, duplicates, sport compatibility and local access rules, approve a submission using its UUID:
+
+```sql
+SELECT public.approve_spot_submission('SUBMISSION_UUID');
+```
+
+This function is restricted from public and authenticated client roles. Approval should be performed by an authorized database administrator. Rejection can be recorded by setting the pending submission's status to `rejected` and `reviewed_at` to `now()`. Proximity warnings are currently client-side guidance, not a database-level duplicate guarantee.
+
+## Pilot limitations and roadmap
+
+- No verified live presence, weather forecasts, direct messaging or functional groups yet.
+- Data is refreshed on demand and at selected lifecycle events; real-time synchronization is not implemented.
+- Full spot history is currently fetched by the client; scalable pagination and geographic queries are future work.
+- Further end-to-end testing is needed, particularly session recovery, multi-device behaviour and spot submission/approval.
+- Production readiness requires stronger moderation, abuse prevention, privacy documentation, account deletion workflows, and reliable email delivery.
+
+12side is a community discovery tool. Always assess actual weather, sea conditions, local restrictions and your own ability before entering the water.
