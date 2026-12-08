@@ -8,13 +8,15 @@
 
 <img src="12side-icon.png" alt="12side app icon" width="100">
 
-## Current release — v18 · Community Spot Mapping
+## Current release — v20 · Map-first Posting
 
 12side has evolved from a browser-only prototype into a shared, authenticated web application backed by Supabase. It is currently a community pilot, not a production-ready public service.
 
 ### Features
 
 - **Map-first experience:** the map opens by default after login.
+- **Map-first posting:** select a spot on the map and tap **Create post here** to open the existing post form with that spot preselected and fixed. Only compatible sports are offered; the active map sport filter is preselected when compatible. After publishing, the app returns to the selected spot.
+- **Global post catalogue:** the standard Post tab refreshes approved spots and sport associations when opened, offering compatible spots grouped by region independently of the current map region.
 - **Daily activity:** each spot displays the number of distinct riders who posted there today, using the spot's local time zone. Inactive spots remain visible with a grey zero marker. These counts are reports, not verified live presence.
 - **Spot history:** select a spot to see today's posts and previous posts; other map markers are temporarily hidden.
 - **Geographic discovery:** optional device geolocation selects the nearest supported region within 150 km, or centres the worldwide map on the user's position. Manual region selection remains available. The app does not persist device coordinates in Supabase.
@@ -30,6 +32,15 @@
 Open the [live application](https://martinmarkpalmisano.github.io/12side/), create an account, confirm your email and sign in.
 
 On iPhone, open the link in Safari, tap Share, then Add to Home Screen. On Android, open in Chrome and use the browser menu to add the site to the home screen (the exact wording depends on the browser). No app-store download is required. Internet access is required.
+
+## Publishing from the map
+
+1. Open Map and select a spot.
+2. Tap **Create post here**, above today's activity.
+3. Select a compatible sport (already preselected when possible), add a message and optionally a photo, wind speed and session time.
+4. Tap **Publish** to return to the spot on the map, or **Back to spot** to leave the form.
+
+For example, El faro is configured for Surfing only, so opening the composer from that spot automatically selects Surfing. The regular Post tab remains available for publishing at other locations.
 
 ## Geographic coverage
 
@@ -116,7 +127,7 @@ This function is restricted from public and authenticated client roles. Approval
 - No verified live presence, weather forecasts, direct messaging or functional groups yet.
 - Data is refreshed on demand and at selected lifecycle events; real-time synchronization is not implemented.
 - Full spot history is currently fetched by the client; scalable pagination and geographic queries are future work.
-- Further end-to-end testing is needed, particularly session recovery, multi-device behaviour and spot submission/approval.
+- Further end-to-end testing is needed, particularly session recovery, multi-device behaviour, spot submission/approval and the new map-first posting flow on mobile devices.
 - Production readiness requires stronger moderation, abuse prevention, privacy documentation, account deletion workflows, and reliable email delivery.
 
 12side is a community discovery tool. Always assess actual weather, sea conditions, local restrictions and your own ability before entering the water.
