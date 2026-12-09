@@ -37,11 +37,13 @@ This is a form of exploration-oriented gamification: the collection grows throug
 
  A flag is a record of published activity, not GPS-verified physical presence. No additional device location history is collected for this feature. If all posts associated with a spot are deleted, its flag disappears.
 
-## Current release: v64 · Session notifications
+## Current release: v66 · Regional session discovery
 
 12side has evolved from a browser-only prototype into a shared, authenticated web application backed by Supabase. It is currently a community pilot, not a production-ready public service.
 
 ### Features
+
+- **New sessions indicator:** the Sessions navigation icon displays a green count of upcoming sessions organized by other riders that have not yet been viewed in the selected region (or worldwide). The indicator refreshes on app opening and periodically while open. Viewing the relevant sessions clears their indicator. Seen status is stored locally per account and device, not synchronized across devices. On first use, existing upcoming sessions are considered new.
 
 - **Share 12side:** share the production app link and home-screen installation instructions directly from the header, including before signing in. Native device sharing is available where supported, with options to copy the link or full invitation and view iPhone or Android instructions.
 
