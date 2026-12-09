@@ -8,7 +8,7 @@
 
 <img src="12side-icon.png" alt="12side app icon" width="100">
 
-## Current release — v21 · Simplified Posting
+## Current release — v22 · Ocean Update Experience
 
 12side has evolved from a browser-only prototype into a shared, authenticated web application backed by Supabase. It is currently a community pilot, not a production-ready public service.
 
@@ -25,7 +25,7 @@
 - **Accounts:** email/password registration, email confirmation, sign-in, password recovery, automatic profile creation and session renewal handling.
 - **Community spot mapping:** users can propose a new spot by entering its details, selecting compatible sports and picking coordinates on a dedicated map showing all approved spots. Nearby spots within 500 metres trigger a duplicate warning; the user must confirm that the proposed spot is distinct.
 - **Moderation:** proposed spots remain pending until an administrator approves them. Users can view their own submission status. Approved spots become available on the next data refresh without a frontend deployment.
-- **Mobile home-screen shortcut:** branded iPhone icon and mobile-first interface. An update notice is shown when a newer frontend version is detected.
+- **Mobile home-screen shortcut:** branded iPhone icon and mobile-first interface. An update notice is shown when a newer frontend version is detected. Accepting it opens a full-screen update view with animated ocean waves, stage-based progress, asset loading checks and version verification after navigation. Failed updates can be retried or dismissed. The current version is displayed in the You tab. The first transition from an older client uses its existing updater.
 
 ## Getting started
 
