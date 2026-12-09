@@ -8,7 +8,7 @@
 
 <img src="12side-icon.png" alt="12side app icon" width="100">
 
-## Current release — v27 · Manual Restart Update
+## Current release — v29 · Update Restart Prompt
 
 12side has evolved from a browser-only prototype into a shared, authenticated web application backed by Supabase. It is currently a community pilot, not a production-ready public service.
 
@@ -25,7 +25,7 @@
 - **Accounts:** email/password registration, email confirmation, sign-in, password recovery, automatic profile creation and session renewal handling.
 - **Community spot mapping:** users can propose a new spot by entering its details, selecting compatible sports and picking coordinates on a dedicated map showing all approved spots. Nearby spots within 500 metres trigger a duplicate warning; the user must confirm that the proposed spot is distinct.
 - **Moderation:** proposed spots remain pending until an administrator approves them. Users can view their own submission status. Approved spots become available on the next data refresh without a frontend deployment.
-- **Mobile home-screen shortcut:** branded iPhone icon and mobile-first interface. An update notice is shown when a newer frontend version is detected. v27 retains the restored v21 community startup logic and the clearer Add spot sport selection label. The animated ocean updater prepares the versioned frontend assets, displays stage-based progress, and asks the user to close and reopen 12side at 100%. It does not navigate while the user remains on the completion screen. If the existing document is resumed instead of closed, navigation is attempted when it returns to the foreground. Completion of asset preparation is not proof that the next version has initialized successfully. The first transition from v26 uses its existing updater; iPhone validation is pending.
+- **Mobile home-screen shortcut:** branded iPhone icon and mobile-first interface. An update notice is shown when a newer frontend version is detected. v29 restores the v24 community startup and update navigation flow, retaining the Groups icon introduced in v28 and the clearer Add spot sport selection label. After the new frontend version is verified, the ocean updater displays a full progress bar and a prominent 22px instruction to close and reopen 12side. The startup watchdog is paused on this completion screen; if the same document is resumed, it navigates once to restart. Version verification is not proof that community initialization has succeeded. iPhone validation of this release is pending.
 
 ## Getting started
 
