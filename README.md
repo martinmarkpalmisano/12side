@@ -8,9 +8,11 @@
 
 <img src="12side-icon.png" alt="12side app icon" width="100">
 
-## Current release — v29 · Update Restart Prompt
+## Current release — v30 · Exact v24 Rollback
 
 12side has evolved from a browser-only prototype into a shared, authenticated web application backed by Supabase. It is currently a community pilot, not a production-ready public service.
+
+This release restores the v24 frontend and startup behaviour after reported problems with later releases. Only the release identifier has been advanced to ensure update detection. The Groups icon and restart prompt changes introduced after v24 are not included.
 
 ### Features
 
@@ -25,7 +27,7 @@
 - **Accounts:** email/password registration, email confirmation, sign-in, password recovery, automatic profile creation and session renewal handling.
 - **Community spot mapping:** users can propose a new spot by entering its details, selecting compatible sports and picking coordinates on a dedicated map showing all approved spots. Nearby spots within 500 metres trigger a duplicate warning; the user must confirm that the proposed spot is distinct.
 - **Moderation:** proposed spots remain pending until an administrator approves them. Users can view their own submission status. Approved spots become available on the next data refresh without a frontend deployment.
-- **Mobile home-screen shortcut:** branded iPhone icon and mobile-first interface. An update notice is shown when a newer frontend version is detected. v29 restores the v24 community startup and update navigation flow, retaining the Groups icon introduced in v28 and the clearer Add spot sport selection label. After the new frontend version is verified, the ocean updater displays a full progress bar and a prominent 22px instruction to close and reopen 12side. The startup watchdog is paused on this completion screen; if the same document is resumed, it navigates once to restart. Version verification is not proof that community initialization has succeeded. iPhone validation of this release is pending.
+- **Mobile home-screen shortcut:** branded iPhone icon and mobile-first interface. An update notice is shown when a newer frontend version is detected. Accepting it opens a full-screen update view with animated ocean waves, stage-based progress, asset loading checks and version verification after navigation. Failed updates can be retried or dismissed. Version verification is followed by community initialization before the update view closes. A stalled startup triggers one automatic reload after 15 seconds of foreground loading; if that does not resolve it, the user can retry manually. Update controls are isolated from community authentication actions. The Add spot form explicitly requires at least one supported sport. The current version is displayed in the You tab. The first transition from an older client uses its existing updater.
 
 ## Getting started
 
