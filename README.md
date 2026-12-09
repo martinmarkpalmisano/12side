@@ -18,7 +18,22 @@ Physical presence is central to this philosophy. The sea, the wind, the spot and
 
 The ambition is not to maximize time spent looking at a screen, but to make time spent outside more connected and meaningful. Digital interaction is a means to physical connection, not a substitute for it. Posts and planned sessions express reported activity and intentions, not verified physical presence.
 
-## Current release: v48 · Sessions
+## Rider Journey: collect places, not followers
+
+A rider's profile is also a geographic diary. Tap **Spots visited** in your own profile or another rider's profile to explore a worldwide map of their recorded experiences.
+
+12side distinguishes two complementary maps:
+
+| Map | Purpose | Markers |
+| --- | --- | --- |
+| Map | Discover current community activity at spots | Circles showing distinct riders who posted today |
+| Rider Journey | Explore a rider's personal history across the globe | A flag for each distinct spot with a published post |
+
+Flags are collected automatically from existing posts, across all regions and sports. Repeated posts at the same spot do not add another flag. Tap a flag to see the spot name, location, number of posts and sports associated with those posts. The list below the map also lets you locate individual spots.
+
+This is a form of exploration-oriented gamification: the collection grows through shared experiences rather than follower counts. A flag is a record of published activity, not GPS-verified physical presence. No additional device location history is collected for this feature. If all posts associated with a spot are deleted, its flag disappears.
+
+## Current release: v58 · Rider Journey
 
 12side has evolved from a browser-only prototype into a shared, authenticated web application backed by Supabase. It is currently a community pilot, not a production-ready public service.
 
@@ -27,15 +42,16 @@ The ambition is not to maximize time spent looking at a screen, but to make time
 - **Sessions:** plan future outings at compatible spots using the local time zone, join or leave sessions, view participant profiles and cancel sessions you organize.
 - **Notifications:** an in-app inbox for likes and comments on your posts, with unread counts and direct post navigation.
 - **Rider profiles:** personal and other riders' profiles show their post history, biography and activity statistics without requiring a follow relationship.
+- **Rider Journey:** tap Spots visited to open a worldwide personal flag map, with one flag per distinct spot represented in the rider's existing posts.
 
 - **Map-first experience:** the map opens by default after login.
 - **Map-first posting:** select a spot on the map and tap **Create post here** to open the existing post form with that spot preselected and fixed. Only compatible sports are offered; the active map sport filter is preselected when compatible. After publishing, the app returns to the selected spot.
 - **Global post catalogue:** the standard Post tab refreshes approved spots and sport associations when opened, offering compatible spots grouped by region independently of the current map region.
-- **Daily activity:** each spot displays the number of distinct riders who posted there today, using the spot's local time zone. Inactive spots remain visible with a grey zero marker. These counts are reports, not verified live presence.
+- **Daily activity:** each spot displays the number of distinct riders who posted there today, using the spot's local time zone. Active spots have green markers with a subtle halo. Inactive spots remain visible with a smaller grey zero marker. These counts are reports, not verified live presence.
 - **Spot history:** select a spot to see today's posts and previous posts; other map markers are temporarily hidden.
 - **Geographic discovery:** optional device geolocation selects the nearest supported region within 150 km, or centres the worldwide map on the user's position. Manual region selection remains available. The app does not persist device coordinates in Supabase.
 - **Sport filters:** Kitesurfing, Surfing and Wing; spot compatibility is controlled centrally in the database and enforced for new posts.
-- **Community feed:** authenticated users can share messages, optional photographs and wind speed in knots, like posts and comment.
+- **Sea:** the community feed, identified by a wave icon. Authenticated users can share messages, optional photographs and wind speed in knots, like posts and comment.
 - **Accounts:** email/password registration, email confirmation, sign-in, password recovery, automatic profile creation and session renewal handling.
 - **Community spot mapping:** users can propose a new spot by entering its details, selecting compatible sports and picking coordinates on a dedicated map showing all approved spots. Nearby spots within 500 metres trigger a duplicate warning; the user must confirm that the proposed spot is distinct.
 - **Moderation:** proposed spots remain pending until an administrator approves them. Users can view their own submission status. Approved spots become available on the next data refresh without a frontend deployment.
@@ -153,4 +169,4 @@ This function is restricted from public and authenticated client roles. Approval
 
 ## Development and release workflow
 
-Test changes in the separate [12side-dev repository](https://github.com/martinmarkpalmisano/12side-dev) with its isolated Supabase project and test accounts. Validate on iPhone before promoting code, preserving production auth settings, URLs and branding. Never copy DEV credentials into production. The v33 rollback reference is retained in `backup/v33`.
+Test changes in the separate [12side-dev repository](https://github.com/martinmarkpalmisano/12side-dev) with its isolated Supabase project and test accounts. Validate on iPhone before promoting code, preserving production auth settings, URLs and branding. Never copy DEV credentials into production. Rollback references include `backup/v33` and `backup/v56`, the latter preserving the release immediately before Rider Journey.
