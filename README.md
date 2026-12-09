@@ -37,11 +37,13 @@ This is a form of exploration-oriented gamification: the collection grows throug
 
  A flag is a record of published activity, not GPS-verified physical presence. No additional device location history is collected for this feature. If all posts associated with a spot are deleted, its flag disappears.
 
-## Current release: v58 · Rider Journey
+## Current release: v60 · Share 12side
 
 12side has evolved from a browser-only prototype into a shared, authenticated web application backed by Supabase. It is currently a community pilot, not a production-ready public service.
 
 ### Features
+
+- **Share 12side:** share the production app link and home-screen installation instructions directly from the header, including before signing in. Native device sharing is available where supported, with options to copy the link or full invitation and view iPhone or Android instructions.
 
 - **Sessions:** plan future outings at compatible spots using the local time zone, join or leave sessions, view participant profiles and cancel sessions you organize.
 - **Notifications:** an in-app inbox for likes and comments on your posts, with unread counts and direct post navigation.
