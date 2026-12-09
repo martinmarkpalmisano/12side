@@ -8,7 +8,7 @@
 
 <img src="12side-icon.png" alt="12side app icon" width="100">
 
-## Current release — v32 · Stability Rollback
+## Current release — v34 · Startup Diagnostics (test candidate)
 
 12side has evolved from a browser-only prototype into a shared, authenticated web application backed by Supabase. It is currently a community pilot, not a production-ready public service.
 
@@ -133,3 +133,9 @@ This function is restricted from public and authenticated client roles. Approval
 - Production readiness requires stronger moderation, abuse prevention, privacy documentation, account deletion workflows, and reliable email delivery.
 
 12side is a community discovery tool. Always assess actual weather, sea conditions, local restrictions and your own ability before entering the water.
+
+## Startup reliability test candidate
+
+This branch is not deployed to production. It retains the simple updater and navigation icons. The initial Auth session is reused if valid, the profile and spot catalogue are loaded before community activity, and image signing is independent of map startup. Unknown activity counts display an ellipsis rather than zero. Auth, catalogue, activity and individual photo waits have explicit time limits; these are UI wait limits, not cancellation of underlying Supabase calls. Startup errors identify the failed phase and allow manual retry. A separate staging backend and deployment have not yet been configured; local testing against the production backend must use a dedicated test account and avoid writes to real community data.
+
+Acceptance checks: cold start and repeated background/foreground transitions on iPhone; login and expired session; slow or interrupted network; catalogue success with delayed activity; delayed image signing; spot selection, profile and posting after recovery; no indefinite loading and no misleading zero activity counts. Do not merge before device validation.
