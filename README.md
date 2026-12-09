@@ -2,17 +2,31 @@
 
 **Find your spot. Find your crew.**
 
-12side is a map-first social platform for kitesurfing, surfing and wing sports. Its purpose is to help riders discover activity at nearby spots, share local conditions and connect with other riders — without needing to follow them first.
+12side is a map-first social platform for kitesurfing, surfing and wing sports. Its purpose is to help riders discover activity at nearby spots, share local conditions and connect with other riders without needing to follow them first.
 
 [Open 12side](https://martinmarkpalmisano.github.io/12side/)
 
 <img src="12side-icon.png" alt="12side app icon" width="100">
 
-## Current release — v39 · Progressive Startup & Ocean Updates
+## Philosophy: no follow, real-world connection
+
+Traditional social networks are largely organized around social graphs: who you follow, who follows you and which accounts receive your attention. 12side takes a different approach. Discovery begins with a physical place, a shared sport and the activity happening there, rather than a list of people to follow.
+
+You do not need to build a network of followers to discover other riders or make your own contribution visible to the community. A rider arriving at an unfamiliar spot can discover local activity and connect with people they have never met. Profiles provide context and a personal history, but following someone is not a prerequisite for discovery or interaction.
+
+Physical presence is central to this philosophy. The sea, the wind, the spot and the shared experience are the starting points for social interaction. Posts help riders understand what is happening at a spot, while planned sessions turn online discovery into opportunities to meet and ride together in the real world.
+
+The ambition is not to maximize time spent looking at a screen, but to make time spent outside more connected and meaningful. Digital interaction is a means to physical connection, not a substitute for it. Posts and planned sessions express reported activity and intentions, not verified physical presence.
+
+## Current release: v48 · Sessions
 
 12side has evolved from a browser-only prototype into a shared, authenticated web application backed by Supabase. It is currently a community pilot, not a production-ready public service.
 
 ### Features
+
+- **Sessions:** plan future outings at compatible spots using the local time zone, join or leave sessions, view participant profiles and cancel sessions you organize.
+- **Notifications:** an in-app inbox for likes and comments on your posts, with unread counts and direct post navigation.
+- **Rider profiles:** personal and other riders' profiles show their post history, biography and activity statistics without requiring a follow relationship.
 
 - **Map-first experience:** the map opens by default after login.
 - **Map-first posting:** select a spot on the map and tap **Create post here** to open the existing post form with that spot preselected and fixed. Only compatible sports are offered; the active map sport filter is preselected when compatible. After publishing, the app returns to the selected spot.
@@ -82,16 +96,19 @@ The browser uses the Supabase project URL and publishable key. Never expose data
 | `public.comments` | Post comments |
 | `public.likes` | User/post likes |
 | `public.spot_submissions` | Proposed spots and moderation status |
+| `public.notifications` | Recipient-only notifications for likes and comments |
+| `public.sessions` | Planned future outings |
+| `public.session_participants` | Rider participation in planned sessions |
 
 A database trigger creates a profile when an Auth user is registered. A composite foreign key on posts enforces spot/sport compatibility for new entries. The approval function inserts the approved spot and its sport associations and updates the submission status in one transaction.
 
 ### Repository structure
 
-- `index.html` — application shell, dependencies, navigation, icon references and version checker
-- `community.js` — active application logic, Supabase integration, mapping and community features
-- `style.css` — mobile-first styling
-- `12side-icon.png` — branded home-screen icon and favicon
-- `app.js` — legacy browser-only prototype, not loaded by the current application
+- `index.html`: application shell, dependencies, navigation, icon references and version checker
+- `community.js`: active application logic, Supabase integration, mapping and community features
+- `style.css`: mobile-first styling
+- `12side-icon.png`: branded home-screen icon and favicon
+- `app.js`: legacy browser-only prototype, not loaded by the current application
 
 ## Development and deployment
 
@@ -103,7 +120,7 @@ python -m http.server 8000
 
 Open `http://localhost:8000`. Internet access is required for Supabase, Leaflet and map tiles. Local testing currently points at the shared backend unless the configuration is changed; use a separate test project for isolated development. Authentication redirects must be explicitly configured for any additional test URL.
 
-When deploying frontend changes, update the version metadata and versioned script/style URLs in `index.html`. The current Supabase schema and policies have been configured through the SQL Editor; reproducible database migrations are not yet tracked in this repository.
+When deploying frontend changes, update the version metadata and versioned script/style URLs in `index.html`. The current Supabase schema and policies have been configured through the SQL Editor; the notifications and sessions migrations are tracked in the `supabase/` directory; the original schema is documented in the DEV repository.
 
 ## Spot moderation
 
@@ -126,7 +143,7 @@ This function is restricted from public and authenticated client roles. Approval
 
 ## Pilot limitations and roadmap
 
-- No verified live presence, weather forecasts, direct messaging or functional groups yet.
+- No verified live presence, weather forecasts, direct messaging or push notifications yet.
 - Data is refreshed on demand and at selected lifecycle events; real-time synchronization is not implemented.
 - Full spot history is currently fetched by the client; scalable pagination and geographic queries are future work.
 - Further end-to-end testing is needed, particularly session recovery, multi-device behaviour, spot submission/approval and the new map-first posting flow on mobile devices.
