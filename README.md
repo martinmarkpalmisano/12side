@@ -8,7 +8,7 @@
 
 <img src="12side-icon.png" alt="12side app icon" width="100">
 
-## Current release — v32 · Stability Rollback
+## Current release — v39 · Progressive Startup & Ocean Updates
 
 12side has evolved from a browser-only prototype into a shared, authenticated web application backed by Supabase. It is currently a community pilot, not a production-ready public service.
 
@@ -25,7 +25,7 @@
 - **Accounts:** email/password registration, email confirmation, sign-in, password recovery, automatic profile creation and session renewal handling.
 - **Community spot mapping:** users can propose a new spot by entering its details, selecting compatible sports and picking coordinates on a dedicated map showing all approved spots. Nearby spots within 500 metres trigger a duplicate warning; the user must confirm that the proposed spot is distinct.
 - **Moderation:** proposed spots remain pending until an administrator approves them. Users can view their own submission status. Approved spots become available on the next data refresh without a frontend deployment.
-- **Mobile home-screen shortcut:** branded iPhone icon and mobile-first interface. An update notice is shown when a newer frontend version is detected. v32 restores the v21 startup and simple updater after recurring iPhone loading stalls, retaining the Groups icon and clearer required sport label. Animated updates are disabled. iPhone validation is pending.
+- **Mobile home-screen shortcut:** branded iPhone icon and mobile-first interface. An update notice is shown when a newer frontend version is detected. v39 promotes the progressive startup and animated updater tested in the separate 12side-dev environment (v35–v38). The map renders after the profile and spot catalogue are loaded, before activity and photo signing complete. Unknown activity counts display an ellipsis. Bounded waits and diagnostic retry controls reduce indefinite loading. The ocean updater checks versioned assets and navigates to the new version without persisting an overlay across startup; manual reopen instructions are available if navigation stalls. The You tab displays the version. Production uses its original Supabase configuration and icons. Production data-volume validation remains pending. Rollback reference: backup/v33.
 
 ## Getting started
 
@@ -133,3 +133,7 @@ This function is restricted from public and authenticated client roles. Approval
 - Production readiness requires stronger moderation, abuse prevention, privacy documentation, account deletion workflows, and reliable email delivery.
 
 12side is a community discovery tool. Always assess actual weather, sea conditions, local restrictions and your own ability before entering the water.
+
+## Development and release workflow
+
+Test changes in the separate [12side-dev repository](https://github.com/martinmarkpalmisano/12side-dev) with its isolated Supabase project and test accounts. Validate on iPhone before promoting code, preserving production auth settings, URLs and branding. Never copy DEV credentials into production. The v33 rollback reference is retained in `backup/v33`.
