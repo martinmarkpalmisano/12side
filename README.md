@@ -31,7 +31,11 @@ A rider's profile is also a geographic diary. Tap **Spots visited** in your own 
 
 Flags are collected automatically from existing posts, across all regions and sports. Repeated posts at the same spot do not add another flag. Tap a flag to see the spot name, location, number of posts and sports associated with those posts. The list below the map also lets you locate individual spots.
 
-This is a form of exploration-oriented gamification: the collection grows through shared experiences rather than follower counts. A flag is a record of published activity, not GPS-verified physical presence. No additional device location history is collected for this feature. If all posts associated with a spot are deleted, its flag disappears.
+This is a form of exploration-oriented gamification: the collection grows through shared experiences rather than follower counts.
+
+**Gratification comes from the experiences we accumulate in the physical world, not from digital popularity.**
+
+ A flag is a record of published activity, not GPS-verified physical presence. No additional device location history is collected for this feature. If all posts associated with a spot are deleted, its flag disappears.
 
 ## Current release: v58 · Rider Journey
 
