@@ -8,7 +8,7 @@
 
 <img src="12side-icon.png" alt="12side app icon" width="100">
 
-## Current release — v20 · Map-first Posting
+## Current release — v21 · Simplified Posting
 
 12side has evolved from a browser-only prototype into a shared, authenticated web application backed by Supabase. It is currently a community pilot, not a production-ready public service.
 
@@ -21,7 +21,7 @@
 - **Spot history:** select a spot to see today's posts and previous posts; other map markers are temporarily hidden.
 - **Geographic discovery:** optional device geolocation selects the nearest supported region within 150 km, or centres the worldwide map on the user's position. Manual region selection remains available. The app does not persist device coordinates in Supabase.
 - **Sport filters:** Kitesurfing, Surfing and Wing; spot compatibility is controlled centrally in the database and enforced for new posts.
-- **Community feed:** authenticated users can share messages, optional photographs, wind speed in knots and session times, like posts and comment.
+- **Community feed:** authenticated users can share messages, optional photographs and wind speed in knots, like posts and comment.
 - **Accounts:** email/password registration, email confirmation, sign-in, password recovery, automatic profile creation and session renewal handling.
 - **Community spot mapping:** users can propose a new spot by entering its details, selecting compatible sports and picking coordinates on a dedicated map showing all approved spots. Nearby spots within 500 metres trigger a duplicate warning; the user must confirm that the proposed spot is distinct.
 - **Moderation:** proposed spots remain pending until an administrator approves them. Users can view their own submission status. Approved spots become available on the next data refresh without a frontend deployment.
@@ -35,9 +35,11 @@ On iPhone, open the link in Safari, tap Share, then Add to Home Screen. On Andro
 
 ## Publishing from the map
 
+Post timestamps are assigned by the database at publication (`created_at`) and displayed in the spot's local time zone. The composer no longer asks for a session time. Daily activity and post timestamps use the same publication date; existing historical session-time values are retained in the database but no longer displayed.
+
 1. Open Map and select a spot.
 2. Tap **Create post here**, above today's activity.
-3. Select a compatible sport (already preselected when possible), add a message and optionally a photo, wind speed and session time.
+3. Select a compatible sport (already preselected when possible), add a message and optionally a photo and wind speed.
 4. Tap **Publish** to return to the spot on the map, or **Back to spot** to leave the form.
 
 For example, El faro is configured for Surfing only, so opening the composer from that spot automatically selects Surfing. The regular Post tab remains available for publishing at other locations.
