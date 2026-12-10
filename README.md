@@ -37,11 +37,13 @@ This is a form of exploration-oriented gamification: the collection grows throug
 
  A flag is a record of published activity, not GPS-verified physical presence. No additional device location history is collected for this feature. If all posts associated with a spot are deleted, its flag disappears.
 
-## Current release: v77 · Map to spot activity
+## Current release: v79 · Active navigation state
 
 12side has evolved from a browser-only prototype into a shared, authenticated web application backed by Supabase. It is currently a community pilot, not a production-ready public service.
 
 ### Features
+
+- **Active navigation:** the selected bottom navigation tab has a pale green icon background and a bold green label, with an accessible current-page indicator. New session counts remain independent of the selected state. Add spot retains Map as its active parent section.
 
 - **Centered region selector:** a balanced three-column header places geographic selection at the center, with the 12side logo on the left and sharing and notifications on the right. The region menu opens below the centered selector, grouping available regions under alphabetically sorted, noninteractive country headings. Regions remain selectable, with spot counts and a selected-state indicator; Worldwide is a separate option.
 
