@@ -37,11 +37,13 @@ This is a form of exploration-oriented gamification: the collection grows throug
 
  A flag is a record of published activity, not GPS-verified physical presence. No additional device location history is collected for this feature. If all posts associated with a spot are deleted, its flag disappears.
 
-## Current release: v66 · Regional session discovery
+## Current release: v69 · Automatic spot geography
 
 12side has evolved from a browser-only prototype into a shared, authenticated web application backed by Supabase. It is currently a community pilot, not a production-ready public service.
 
 ### Features
+
+- **Reverse geocoding:** selecting or moving a proposed spot pin automatically retrieves country, region and IANA time zone from Geoapify. Region uses state, falling back to county or city. Geographic fields are read-only; incomplete results or matches more than 5 km away prevent submission. Administrator approval remains required. The selected coordinates are sent to Geoapify; the browser key is origin-restricted and separate from DEV.
 
 - **New sessions indicator:** the Sessions navigation icon displays a green count of upcoming sessions organized by other riders that have not yet been viewed in the selected region (or worldwide). The indicator refreshes on app opening and periodically while open. Viewing the relevant sessions clears their indicator. Seen status is stored locally per account and device, not synchronized across devices. On first use, existing upcoming sessions are considered new.
 
@@ -88,8 +90,8 @@ Initial catalogue: 11 spots across two regions. The catalogue grows dynamically 
 
 | Region | Initial spots |
 | --- | --- |
-| Gran Canaria, Spain | Playa de Vargas, Pozo Izquierdo, Playa del Inglés, Las Canteras |
-| Puglia, Italy | Torre Canne, Lido Tavernese, Il Capitolo, Apani, Lendinuso, Porto Cesareo, Lizzano |
+| Canary Islands, Spain | Playa de Vargas, Pozo Izquierdo, Playa del Inglés, Las Canteras |
+| Apulia, Italy | Torre Canne, Lido Tavernese, Il Capitolo, Apani, Lendinuso, Porto Cesareo, Lizzano |
 
 Torre Canne is configured as Wing only. Other initial spots are provisionally associated with all three sports, pending local verification. Spot coordinates and sport compatibility are community information, not safety advice or confirmation of legal access.
 
@@ -100,6 +102,7 @@ Torre Canne is configured as Wing only. Other initial spots are provisionally as
 | Frontend | HTML, CSS, vanilla JavaScript |
 | Hosting | GitHub Pages |
 | Mapping | Leaflet 1.9.4 and OpenStreetMap |
+| Reverse geocoding | Geoapify, separate origin-restricted browser keys for DEV and PROD |
 | Authentication | Supabase Auth |
 | Database | Supabase PostgreSQL |
 | Images | Supabase Storage, private `post-images` bucket |
