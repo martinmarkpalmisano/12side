@@ -45,11 +45,13 @@ Upcoming sessions help riders find opportunities to meet and ride together. Past
 
 Past sessions show organizers, registered riders, sports, spots and scheduled dates in reverse chronological order. They are records of planned activity, not proof that an outing took place or that registered riders attended. Cancelled sessions are not included.
 
-## Current release: v81 · Past sessions
+## Current release: v83 · Default region preference
 
 12side has evolved from a browser-only prototype into a shared, authenticated web application backed by Supabase. It is currently a community pilot, not a production-ready public service.
 
 ### Features
+
+- **Default region:** riders can save a private account-level region preference in You → Settings. Available regions are grouped by country, with Worldwide as the default. On startup, the saved region is used when device location is unavailable or not shared. Successful geolocation takes priority; if no registered spots are nearby, the worldwide map centers on the device position. Temporary region selection in the header does not change the saved preference. Preferences are stored in Supabase with owner-only access and follow the account across devices.
 
 - **Active navigation:** the selected bottom navigation tab has a pale green icon background and a bold green label, with an accessible current-page indicator. New session counts remain independent of the selected state. Add spot retains Map as its active parent section.
 
