@@ -37,13 +37,13 @@ This is a form of exploration-oriented gamification: the collection grows throug
 
  A flag is a record of published activity, not GPS-verified physical presence. No additional device location history is collected for this feature. If all posts associated with a spot are deleted, its flag disappears.
 
-## Current release: v73 · Centered geographic navigation
+## Current release: v75 · Country-grouped region selector
 
 12side has evolved from a browser-only prototype into a shared, authenticated web application backed by Supabase. It is currently a community pilot, not a production-ready public service.
 
 ### Features
 
-- **Centered region selector:** a balanced three-column header places geographic selection at the center, with the 12side logo on the left and sharing and notifications on the right. The region menu opens below the centered selector.
+- **Centered region selector:** a balanced three-column header places geographic selection at the center, with the 12side logo on the left and sharing and notifications on the right. The region menu opens below the centered selector, grouping available regions under alphabetically sorted, noninteractive country headings. Regions remain selectable, with spot counts and a selected-state indicator; Worldwide is a separate option.
 
 - **Reverse geocoding:** selecting or moving a proposed spot pin automatically retrieves country, region and IANA time zone from Geoapify. Region uses state, falling back to county or city. Geographic fields are read-only; incomplete results or matches more than 5 km away prevent submission. New spots are created immediately through an authenticated, validated database function. The selected coordinates are sent to Geoapify; the browser key is origin-restricted and separate from DEV.
 
