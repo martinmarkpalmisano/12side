@@ -45,13 +45,13 @@ Upcoming sessions help riders find opportunities to meet and ride together. Past
 
 Past sessions show organizers, registered riders, sports, spots and scheduled dates in reverse chronological order. They are records of planned activity, not proof that an outing took place or that registered riders attended. Cancelled sessions are not included.
 
-## Current release: v83 · Default region preference
+## Current release: v85 · Sport-aware default region
 
 12side has evolved from a browser-only prototype into a shared, authenticated web application backed by Supabase. It is currently a community pilot, not a production-ready public service.
 
 ### Features
 
-- **Default region:** riders can save a private account-level region preference in You → Settings. Available regions are grouped by country, with Worldwide as the default. On startup, the saved region is used when device location is unavailable or not shared. Successful geolocation takes priority; if no registered spots are nearby, the worldwide map centers on the device position. Temporary region selection in the header does not change the saved preference. Preferences are stored in Supabase with owner-only access and follow the account across devices.
+- **Default region:** riders can save a private account-level region preference in You → Settings. Available regions are grouped by country, with Worldwide as the default. On startup, geolocation takes priority only when a registered spot is within 150 km. The saved region is used when device location is unavailable, not shared, or no registered spots are nearby. This distinguishes the rider's current physical location from their preferred sporting community. The explicit My location button retains the ability to explore the device position on the worldwide map when no spots are nearby. Temporary region selection in the header does not change the saved preference. Preferences are stored in Supabase with owner-only access and follow the account across devices.
 
 - **Active navigation:** the selected bottom navigation tab has a pale green icon background and a bold green label, with an accessible current-page indicator. New session counts remain independent of the selected state. Add spot retains Map as its active parent section.
 
@@ -73,7 +73,7 @@ Past sessions show organizers, registered riders, sports, spots and scheduled da
 - **Global post catalogue:** the standard Post tab refreshes approved spots and sport associations when opened, offering compatible spots grouped by region independently of the current map region.
 - **Daily activity:** each spot displays the number of distinct riders who posted there today, using the spot's local time zone. Active spots have green markers with a subtle halo. Inactive spots remain visible with a smaller grey zero marker. These counts are reports, not verified live presence.
 - **Spot history:** select a spot to see today's posts and previous posts; other map markers are temporarily hidden. Tapping a marker automatically scrolls to the spot activity section, placing its name and post composer button below the sticky header. Reduced-motion preferences are respected; automatic data refreshes do not trigger scrolling.
-- **Geographic discovery:** optional device geolocation selects the nearest supported region within 150 km, or centres the worldwide map on the user's position. Manual region selection remains available. The app does not persist device coordinates in Supabase.
+- **Geographic discovery:** on startup, optional device geolocation selects the nearest supported region within 150 km or falls back to the saved default region. The explicit My location button centres the worldwide map on the user's position when no registered spots are nearby. Manual region selection remains available. The app does not persist device coordinates in Supabase.
 - **Sport filters:** Kitesurfing, Surfing and Wing; spot compatibility is controlled centrally in the database and enforced for new posts.
 - **Beach:** the community feed, a digital meeting place for riders, identified by a stylized beach umbrella icon. Authenticated users can share messages, optional photographs and wind speed in knots, like posts and comment.
 - **Accounts:** email/password registration, email confirmation, sign-in, password recovery, automatic profile creation and session renewal handling.
