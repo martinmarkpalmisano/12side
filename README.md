@@ -37,13 +37,13 @@ This is a form of exploration-oriented gamification: the collection grows throug
 
  A flag is a record of published activity, not GPS-verified physical presence. No additional device location history is collected for this feature. If all posts associated with a spot are deleted, its flag disappears.
 
-## Current release: v69 · Automatic spot geography
+## Current release: v71 · Instant community spot creation
 
 12side has evolved from a browser-only prototype into a shared, authenticated web application backed by Supabase. It is currently a community pilot, not a production-ready public service.
 
 ### Features
 
-- **Reverse geocoding:** selecting or moving a proposed spot pin automatically retrieves country, region and IANA time zone from Geoapify. Region uses state, falling back to county or city. Geographic fields are read-only; incomplete results or matches more than 5 km away prevent submission. Administrator approval remains required. The selected coordinates are sent to Geoapify; the browser key is origin-restricted and separate from DEV.
+- **Reverse geocoding:** selecting or moving a proposed spot pin automatically retrieves country, region and IANA time zone from Geoapify. Region uses state, falling back to county or city. Geographic fields are read-only; incomplete results or matches more than 5 km away prevent submission. New spots are created immediately through an authenticated, validated database function. The selected coordinates are sent to Geoapify; the browser key is origin-restricted and separate from DEV.
 
 - **New sessions indicator:** the Sessions navigation icon displays a green count of upcoming sessions organized by other riders that have not yet been viewed in the selected region (or worldwide). The indicator refreshes on app opening and periodically while open. Viewing the relevant sessions clears their indicator. Seen status is stored locally per account and device, not synchronized across devices. On first use, existing upcoming sessions are considered new.
 
@@ -63,8 +63,8 @@ This is a form of exploration-oriented gamification: the collection grows throug
 - **Sport filters:** Kitesurfing, Surfing and Wing; spot compatibility is controlled centrally in the database and enforced for new posts.
 - **Beach:** the community feed, a digital meeting place for riders, identified by a stylized beach umbrella icon. Authenticated users can share messages, optional photographs and wind speed in knots, like posts and comment.
 - **Accounts:** email/password registration, email confirmation, sign-in, password recovery, automatic profile creation and session renewal handling.
-- **Community spot mapping:** users can propose a new spot by entering its details, selecting compatible sports and picking coordinates on a dedicated map showing all approved spots. Nearby spots within 500 metres trigger a duplicate warning; the user must confirm that the proposed spot is distinct.
-- **Moderation:** proposed spots remain pending until an administrator approves them. Users can view their own submission status. Approved spots become available on the next data refresh without a frontend deployment.
+- **Community spot mapping:** authenticated riders create a spot by entering its name, selecting compatible sports and picking coordinates. Geographic metadata is derived automatically. Creation atomically registers the spot and its sport associations, then opens the post composer with the spot preselected. Posting is optional.
+- **Spot quality controls:** no prior administrator approval for new spots. The database blocks creation within 10 metres of an existing spot, requires confirmation within 500 metres and limits creation to five spots per account per rolling 24 hours. Creator attribution and historical submissions are preserved. Geographic API results are checked in the frontend, not independently verified by the server. New spots become available to other riders on their next catalogue refresh.
 - **Mobile home-screen shortcut:** branded iPhone icon and mobile-first interface. An update notice is shown when a newer frontend version is detected. v39 promotes the progressive startup and animated updater tested in the separate 12side-dev environment (v35–v38). The map renders after the profile and spot catalogue are loaded, before activity and photo signing complete. Unknown activity counts display an ellipsis. Bounded waits and diagnostic retry controls reduce indefinite loading. The ocean updater checks versioned assets and navigates to the new version without persisting an overlay across startup; manual reopen instructions are available if navigation stalls. The You tab displays the version. Production uses its original Supabase configuration and icons. Production data-volume validation remains pending. Rollback reference: backup/v33.
 
 ## Getting started
