@@ -37,7 +37,15 @@ This is a form of exploration-oriented gamification: the collection grows throug
 
  A flag is a record of published activity, not GPS-verified physical presence. No additional device location history is collected for this feature. If all posts associated with a spot are deleted, its flag disappears.
 
-## Current release: v79 · Active navigation state
+## Sessions: from planning to collective memory
+
+**Sessions is no longer just a tool for organizing outings; it also becomes a living memory of local sporting activity.**
+
+Upcoming sessions help riders find opportunities to meet and ride together. Past sessions preserve the history of previously planned outings, allowing riders to discover how active a region has been even when no new sessions are scheduled. This reinforces the place-based philosophy of 12side: a territory is not merely a collection of spots on a map, but a community with a shared history of sporting experiences.
+
+Past sessions show organizers, registered riders, sports, spots and scheduled dates in reverse chronological order. They are records of planned activity, not proof that an outing took place or that registered riders attended. Cancelled sessions are not included.
+
+## Current release: v81 · Past sessions
 
 12side has evolved from a browser-only prototype into a shared, authenticated web application backed by Supabase. It is currently a community pilot, not a production-ready public service.
 
@@ -53,7 +61,7 @@ This is a form of exploration-oriented gamification: the collection grows throug
 
 - **Share 12side:** share the production app link and home-screen installation instructions directly from the header, including before signing in. Native device sharing is available where supported, with options to copy the link or full invitation and view iPhone or Android instructions.
 
-- **Sessions:** plan future outings at compatible spots using the local time zone, join or leave sessions, view participant profiles and cancel sessions you organize.
+- **Sessions:** plan future outings at compatible spots using the local time zone, join or leave sessions, view participant profiles and cancel sessions you organize. Upcoming sessions are ordered by earliest start; past sessions are ordered newest first, with ten initially displayed and more available on demand. Both sections respect the region, Worldwide and My sessions filters. Past sessions are read-only in the interface and do not count toward the new sessions badge. No history expiry is imposed.
 - **Notifications:** an in-app inbox for likes and comments on your posts and for riders joining sessions you organize, with unread counts and direct navigation to the relevant post or session. Session join notifications are removed if the participant leaves or the session is cancelled. Notifications are checked periodically while the app is open; they are not device push notifications.
 - **Rider profiles:** personal and other riders' profiles show their post history, biography and activity statistics without requiring a follow relationship.
 - **Rider Journey:** tap Spots visited to open a worldwide personal flag map, with one flag per distinct spot represented in the rider's existing posts.
