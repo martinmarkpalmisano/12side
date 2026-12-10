@@ -37,7 +37,7 @@ This is a form of exploration-oriented gamification: the collection grows throug
 
  A flag is a record of published activity, not GPS-verified physical presence. No additional device location history is collected for this feature. If all posts associated with a spot are deleted, its flag disappears.
 
-## Current release: v75 · Country-grouped region selector
+## Current release: v77 · Map to spot activity
 
 12side has evolved from a browser-only prototype into a shared, authenticated web application backed by Supabase. It is currently a community pilot, not a production-ready public service.
 
@@ -60,7 +60,7 @@ This is a form of exploration-oriented gamification: the collection grows throug
 - **Map-first posting:** select a spot on the map and tap **Create post here** to open the existing post form with that spot preselected and fixed. Only compatible sports are offered; the active map sport filter is preselected when compatible. After publishing, the app returns to the selected spot.
 - **Global post catalogue:** the standard Post tab refreshes approved spots and sport associations when opened, offering compatible spots grouped by region independently of the current map region.
 - **Daily activity:** each spot displays the number of distinct riders who posted there today, using the spot's local time zone. Active spots have green markers with a subtle halo. Inactive spots remain visible with a smaller grey zero marker. These counts are reports, not verified live presence.
-- **Spot history:** select a spot to see today's posts and previous posts; other map markers are temporarily hidden.
+- **Spot history:** select a spot to see today's posts and previous posts; other map markers are temporarily hidden. Tapping a marker automatically scrolls to the spot activity section, placing its name and post composer button below the sticky header. Reduced-motion preferences are respected; automatic data refreshes do not trigger scrolling.
 - **Geographic discovery:** optional device geolocation selects the nearest supported region within 150 km, or centres the worldwide map on the user's position. Manual region selection remains available. The app does not persist device coordinates in Supabase.
 - **Sport filters:** Kitesurfing, Surfing and Wing; spot compatibility is controlled centrally in the database and enforced for new posts.
 - **Beach:** the community feed, a digital meeting place for riders, identified by a stylized beach umbrella icon. Authenticated users can share messages, optional photographs and wind speed in knots, like posts and comment.
