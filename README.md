@@ -45,7 +45,7 @@ Upcoming sessions help riders find opportunities to meet and ride together. Past
 
 Past sessions show organizers, registered riders, sports, spots and scheduled dates in reverse chronological order. They are records of planned activity, not proof that an outing took place or that registered riders attended. Cancelled sessions are not included.
 
-## Current release: v93 · Google sign-in (testing)
+## Current release: v95 · Privacy and terms
 
 12side has evolved from a browser-only prototype into a shared, authenticated web application backed by Supabase. It is currently a community pilot, not a production-ready public service.
 
@@ -203,3 +203,7 @@ Test changes in the separate [12side-dev repository](https://github.com/martinma
 ## Google sign-in
 
 Email and password remain available. Google OAuth uses separate Google Cloud clients and Supabase projects for DEV and PROD. New Google riders receive a display name from their Google profile and a unique readable username, with an initial-based avatar. Existing profiles are not overwritten. Production Google sign-in is currently in testing, with a notice on the login screen; public rollout follows privacy and terms publication and applicable Google verification. OAuth client secrets are configured in Supabase, never in the frontend. The production callback returns to https://12side.app/.
+
+## Privacy and terms
+
+Public legal pages: [Privacy Policy](https://12side.app/privacy.html) and [Terms of Service](https://12side.app/terms.html), linked from authentication and profile settings. The service is intended for adults aged 18 or over. Account closure and content reports are handled by email. Google sign-in remains in testing pending public OAuth configuration. Provider retention and transfer arrangements and the account deletion procedure require ongoing operational review.
