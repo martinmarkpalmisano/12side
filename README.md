@@ -45,7 +45,7 @@ Upcoming sessions help riders find opportunities to meet and ride together. Past
 
 Past sessions show organizers, registered riders, sports, spots and scheduled dates in reverse chronological order. They are records of planned activity, not proof that an outing took place or that registered riders attended. Cancelled sessions are not included.
 
-## Current release: v101 · Direct spot and session sharing
+## Current release: v103 · Clearer iPhone installation instructions
 
 12side has evolved from a browser-only prototype into a shared, authenticated web application backed by Supabase. It is currently a community pilot, not a production-ready public service.
 
@@ -215,3 +215,5 @@ If the signed-in rider profile no longer exists or startup detects an unrecovera
 ## Share spots and sessions
 
 Riders can share a direct link to a spot or planned session using native device sharing or a copyable invitation. Production links use `https://12side.app/?spot=ID` or `https://12side.app/?session=UUID`; DEV uses its own origin and data. Shared destinations are recovered after authentication within the same browser tab using temporary session storage (up to 24 hours). Opening a confirmation email in a separate tab may require reopening the original invitation. Community content remains authenticated-only. Shared sessions can be viewed, joined or left according to existing permissions, and cancelled sessions show an unavailable message. Link preview metadata is not dynamically generated. Sharing helps riders bring real-world communities together rather than simply distributing an app homepage.
+
+The Share 12side dialog and copied invitation explain the optional View More (or More) step in the iPhone browser sharing menu before selecting Add to Home Screen.
