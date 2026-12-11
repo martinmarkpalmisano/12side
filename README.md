@@ -45,7 +45,7 @@ Upcoming sessions help riders find opportunities to meet and ride together. Past
 
 Past sessions show organizers, registered riders, sports, spots and scheduled dates in reverse chronological order. They are records of planned activity, not proof that an outing took place or that registered riders attended. Cancelled sessions are not included.
 
-## Current release: v87 · Remote spot geocoding warning
+## Current release: v89 · Custom domain readiness
 
 12side has evolved from a browser-only prototype into a shared, authenticated web application backed by Supabase. It is currently a community pilot, not a production-ready public service.
 
@@ -195,3 +195,7 @@ This function is restricted from public and authenticated client roles. Approval
 ## Development and release workflow
 
 Test changes in the separate [12side-dev repository](https://github.com/martinmarkpalmisano/12side-dev) with its isolated Supabase project and test accounts. Validate on iPhone before promoting code, preserving production auth settings, URLs and branding. Never copy DEV credentials into production. Rollback references include `backup/v33` and `backup/v56`, the latter preserving the release immediately before Rider Journey.
+
+## Custom domain transition
+
+The production application supports both its original GitHub Pages address and the planned official address https://12side.app/. Authentication redirects and invitations follow the active production origin, and the updater resolves local assets relative to the application directory. The database and accounts remain unchanged. The custom domain must be configured in GitHub Pages and HTTPS verified before it becomes the official public link. DEV remains on its independent GitHub Pages address.
