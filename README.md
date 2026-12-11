@@ -45,7 +45,7 @@ Upcoming sessions help riders find opportunities to meet and ride together. Past
 
 Past sessions show organizers, registered riders, sports, spots and scheduled dates in reverse chronological order. They are records of planned activity, not proof that an outing took place or that registered riders attended. Cancelled sessions are not included.
 
-## Current release: v85 · Sport-aware default region
+## Current release: v87 · Remote spot geocoding warning
 
 12side has evolved from a browser-only prototype into a shared, authenticated web application backed by Supabase. It is currently a community pilot, not a production-ready public service.
 
@@ -57,7 +57,7 @@ Past sessions show organizers, registered riders, sports, spots and scheduled da
 
 - **Centered region selector:** a balanced three-column header places geographic selection at the center, with the 12side logo on the left and sharing and notifications on the right. The region menu opens below the centered selector, grouping available regions under alphabetically sorted, noninteractive country headings. Regions remain selectable, with spot counts and a selected-state indicator; Worldwide is a separate option.
 
-- **Reverse geocoding:** selecting or moving a proposed spot pin automatically retrieves country, region and IANA time zone from Geoapify. Region uses state, falling back to county or city. Geographic fields are read-only; incomplete results or matches more than 5 km away prevent submission. New spots are created immediately through an authenticated, validated database function. The selected coordinates are sent to Geoapify; the browser key is origin-restricted and separate from DEV.
+- **Reverse geocoding:** selecting or moving a proposed spot pin automatically retrieves country, region and IANA time zone from Geoapify. Region uses state, falling back to county or city. Geographic fields are read-only; incomplete or invalid results prevent submission. Matches more than 500 metres away display a non-blocking warning, with an explicit distance and a request to check country and region when the reference is more than 5 km away. Geoapify determines the geographic context; the rider determines the spot location. The selected pin coordinates are preserved, including at remote beaches and lagoons. New spots are created immediately through an authenticated, validated database function. The selected coordinates are sent to Geoapify; the browser key is origin-restricted and separate from DEV.
 
 - **New sessions indicator:** the Sessions navigation icon displays a green count of upcoming sessions organized by other riders that have not yet been viewed in the selected region (or worldwide). The indicator refreshes on app opening and periodically while open. Viewing the relevant sessions clears their indicator. Seen status is stored locally per account and device, not synchronized across devices. On first use, existing upcoming sessions are considered new.
 
