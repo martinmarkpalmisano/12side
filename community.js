@@ -21,7 +21,7 @@ async function refreshSessionPreview(){
 
 let inbox=[],inboxState='idle',inboxCount=0,inboxToken=0,inboxPending=false,inboxReturn=null,notificationPost=null,inboxMore=false,notificationSession=null,notificationSessionState='idle',notificationSessionToken=0;
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const redirect=location.origin==='https://12side.app'?'https://12side.app/':'https://martinmarkpalmisano.github.io/12side/';
+const redirect='https://12side.app/';
 let db, user=null, profile=null, spots=[], sports=[], spotSports=[], posts=[], tab='map', filter='', selected=null,map=null,busy=false,epoch=0,mode='login',notice='';
 const checked=r=>{if(r.error)throw r.error;return r.data};
 const msg=e=>e?.message||String(e);
