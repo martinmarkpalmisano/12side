@@ -45,7 +45,7 @@ Upcoming sessions help riders find opportunities to meet and ride together. Past
 
 Past sessions show organizers, registered riders, sports, spots and scheduled dates in reverse chronological order. They are records of planned activity, not proof that an outing took place or that registered riders attended. Cancelled sessions are not included.
 
-## Current release: v97 · Public Google sign-in
+## Current release: v99 · Startup session recovery
 
 12side has evolved from a browser-only prototype into a shared, authenticated web application backed by Supabase. It is currently a community pilot, not a production-ready public service.
 
@@ -207,3 +207,7 @@ Email and password remain available. Google OAuth uses separate Google Cloud cli
 ## Privacy and terms
 
 Public legal pages: [Privacy Policy](https://12side.app/privacy.html) and [Terms of Service](https://12side.app/terms.html), linked from authentication and profile settings. The service is intended for adults aged 18 or over. Account closure and content reports are handled by email. Production Google sign-in is open to the public; the DEV OAuth client remains in testing. Provider retention and transfer arrangements and the account deletion procedure require ongoing operational review.
+
+## Startup session recovery
+
+If the signed-in rider profile no longer exists or startup detects an unrecoverable authentication session, the app resets the local session and returns to sign-in. Temporary startup errors retain a retry option and offer Back to sign in. The reset targets the environment-specific authentication storage only, without deleting database records. DEV v98 recovery was tested before promotion.
