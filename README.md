@@ -206,7 +206,7 @@ Email and password remain available. Google OAuth uses separate Google Cloud cli
 
 ## Privacy and terms
 
-Public legal pages: [Privacy Policy](https://12side.app/privacy.html) and [Terms of Service](https://12side.app/terms.html), linked from authentication and profile settings. The service is intended for adults aged 18 or over. Account closure and content reports are handled by email. Production Google sign-in is open to the public; the DEV OAuth client remains in testing. Provider retention and transfer arrangements and the account deletion procedure require ongoing operational review.
+Public legal pages: [Privacy Policy](https://12side.app/privacy.html) and [Terms of Service](https://12side.app/terms.html), linked from authentication and profile settings. The service is intended for adults aged 18 or over. Account closure is available through in-app deletion once its backend migration is applied; content reports and manual closure requests are handled by email. Production Google sign-in is open to the public; the DEV OAuth client remains in testing. Provider retention and transfer arrangements and the account deletion procedure require ongoing operational review.
 
 ## Startup session recovery
 
@@ -221,3 +221,7 @@ The Share 12side dialog and copied invitation explain the optional View More (or
 ## Installation help from You
 
 The rider's own You profile includes a centred, underlined **How to install 12side** link, separated from Settings. It opens the same iPhone and Android home-screen installation instructions as Share 12side, without invitation controls. The instructions are available on demand; there is no automatic installation prompt. Promoted from DEV v106 in PROD v107.
+
+## Self-service account deletion
+
+PROD v109 promotes the DEV v108 implementation after the DEV account deletion test. Run `supabase/11_account_deletion.sql` in the production Supabase SQL Editor to enable it. Riders can permanently delete their own account via You → Settings → Delete my account, confirming by entering DELETE. The app checks the caller's active Auth session, removes their photos and orphaned uploads via the Storage API, then deletes the Auth user; database foreign keys cascade associated personal activity. Community spot records remain with attribution removed. The migration itself does not delete any accounts. A partial failure during photo removal may require a retry or manual support; deleting a missing account or another rider is not supported. No DEV credentials or URLs are promoted.
