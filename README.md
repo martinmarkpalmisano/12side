@@ -45,7 +45,7 @@ Upcoming sessions help riders find opportunities to meet and ride together. Past
 
 Past sessions show organizers, registered riders, sports, spots and scheduled dates in reverse chronological order. They are records of planned activity, not proof that an outing took place or that registered riders attended. Cancelled sessions are not included.
 
-## Current release: v91 · Official domain
+## Current release: v93 · Google sign-in (testing)
 
 12side has evolved from a browser-only prototype into a shared, authenticated web application backed by Supabase. It is currently a community pilot, not a production-ready public service.
 
@@ -199,3 +199,7 @@ Test changes in the separate [12side-dev repository](https://github.com/martinma
 ## Official domain
 
 12side is available at [https://12side.app/](https://12side.app/), with Cloudflare-managed DNS, GitHub Pages hosting and enforced HTTPS. The production Supabase project and existing rider accounts remain unchanged. Authentication redirects and invitations use the official domain, and the updater resolves local assets relative to the application directory. DEV remains on its independent GitHub Pages address with a separate Supabase project and Geoapify key; invitations from DEV point to the official production site. The previous GitHub Pages production address is retained as a legacy redirect and remains temporarily authorized in Supabase and Geoapify during the transition.
+
+## Google sign-in
+
+Email and password remain available. Google OAuth uses separate Google Cloud clients and Supabase projects for DEV and PROD. New Google riders receive a display name from their Google profile and a unique readable username, with an initial-based avatar. Existing profiles are not overwritten. Production Google sign-in is currently in testing, with a notice on the login screen; public rollout follows privacy and terms publication and applicable Google verification. OAuth client secrets are configured in Supabase, never in the frontend. The production callback returns to https://12side.app/.
