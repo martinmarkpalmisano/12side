@@ -217,3 +217,7 @@ If the signed-in rider profile no longer exists or startup detects an unrecovera
 Riders can share a direct link to a spot or planned session using native device sharing or a copyable invitation. Production links use `https://12side.app/?spot=ID` or `https://12side.app/?session=UUID`; DEV uses its own origin and data. Shared destinations are recovered after authentication within the same browser tab using temporary session storage (up to 24 hours). Opening a confirmation email in a separate tab may require reopening the original invitation. Community content remains authenticated-only. Shared sessions can be viewed, joined or left according to existing permissions, and cancelled sessions show an unavailable message. Link preview metadata is not dynamically generated. Sharing helps riders bring real-world communities together rather than simply distributing an app homepage.
 
 The Share 12side dialog and copied invitation explain the optional View More (or More) step in the iPhone browser sharing menu before selecting Add to Home Screen.
+
+## Installation help from You
+
+The rider's own You profile includes a centred, underlined **How to install 12side** link, separated from Settings. It opens the same iPhone and Android home-screen installation instructions as Share 12side, without invitation controls. The instructions are available on demand; there is no automatic installation prompt. Promoted from DEV v106 in PROD v107.
