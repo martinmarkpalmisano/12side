@@ -4,7 +4,7 @@
 
 <img src="12side-icon.png" alt="12side app icon" width="100">
 
-**Production release:** v175 (14 December 2026) — posts with new likes or comments today return to relevant Map activity.
+**Production release:** v179 — **Deep Atlantic**, the refreshed visual identity of 12side. The new theme is layered in `deep-atlantic.css` on top of the original stylesheet. App behaviour and the Supabase schema are unchanged.
 
 Production uses the official domain, production Supabase project and existing rider accounts. Google sign-in is public; Cloudflare-managed DNS points to GitHub Pages with enforced HTTPS. The legacy production GitHub Pages URL is retained for compatibility. Public [Privacy Policy](https://12side.app/privacy.html) and [Terms of Service](https://12side.app/terms.html).
 
