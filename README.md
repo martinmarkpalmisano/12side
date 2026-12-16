@@ -4,7 +4,7 @@
 
 <img src="12side-icon.png" alt="12side app icon" width="100">
 
-**Production release:** v185 — only new comments (not likes) can reactivate older posts in the Map activity feed and indicators.
+**Production release:** v189 — smooth Map / Beach navigation: retain last complete activity during background refresh and update only changed cards and markers. One synchronized session catalogue supplies the regional hints, counters, activity feed and Sessions badge; older posts still reactivate only on new comments, not likes.
 
 Production uses the official domain, production Supabase project and existing rider accounts. Google sign-in is public; Cloudflare-managed DNS points to GitHub Pages with enforced HTTPS. The legacy production GitHub Pages URL is retained for compatibility. Public [Privacy Policy](https://12side.app/privacy.html) and [Terms of Service](https://12side.app/terms.html).
 
@@ -124,7 +124,7 @@ The database blocks spots within 10 m of an existing location, requires duplicat
 - On Android, open the app in Chrome and use the browser menu to add it to the home screen or install it if available.
 - **How to install 12side** is a prominent button in You, with English and Italian instructions. The same installation guide is available in the app share dialog. Instructions are on demand, not an automatic prompt.
 - **Info** in Map opens a bilingual English/Italian guide to markers, regional discovery and each section. Its language selector does not change the app's main language.
-- A version checker offers an update when a new frontend release is available; the version is shown in You. Startup loads the catalogue before all activity and signed photos finish. Bounded waits and retry controls reduce indefinite loading.
+- A version checker offers an update when a new frontend release is available; the version is shown in You. Startup loads the catalogue before all activity and signed photos finish. Subsequent refreshes keep already-loaded activity visible; photos are patched individually, and unchanged cards are not rebuilt. Bounded waits and retry controls reduce indefinite loading.
 
 ### Privacy, account deletion and support
 
@@ -194,6 +194,11 @@ Initial schema, security and seed scripts (`01`–`03`) are available in the DEV
 
 ## Development and releases
 
+### Session synchronization regression tests
+
+Run `node --test tests/*.test.cjs` from the repository root. The tests exercise the frontend session coordinator and activity refresh using mock data only; they do not connect to Supabase. The refresh tests cover cold loads, warm delayed and failed reads, keyed card updates and photo caching. They verify consistent region/marker/feed/badge output, membership changes, cancellation, sport filters, local midnight, history retention, failed reads, coalesced and superseded requests, and account changes.
+
+
 - `index.html`: app shell, navigation, dialogs, legal/help links and asset/version checker
 - `community.js`: application logic, mapping, Supabase queries, activity, sessions and accounts
 - `style.css`: mobile-first UI
@@ -216,7 +221,7 @@ Historical rollback references include `backup/v33` and `backup/v56` in producti
 ## Community pilot limitations and roadmap
 
 - No verified live presence, weather forecast, direct messaging, following or device push notifications.
-- Data refreshes on request and selected lifecycle events; real-time synchronization is not implemented.
+- Community posts refresh on request and selected lifecycle events. Session activity is refreshed every 30 seconds while the app is visible, and immediately after a successful session mutation. A shared session catalogue supplies every activity surface; historical sessions are fetched on demand. Real-time subscriptions are not implemented.
 - Community posts and session history are currently retrieved by the client; scalable geographic querying, server-side pagination and activity aggregation are future work.
 - Content reporting and broader moderation/abuse prevention remain priorities, alongside more complete multi-device and mobile end-to-end testing, privacy documentation review and reliable email delivery.
 - Spot information and planned activity are not safety advice. Always assess actual weather, sea conditions, local restrictions and personal ability before entering the water.
