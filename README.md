@@ -4,7 +4,7 @@
 
 <img src="12side-icon.png" alt="12side app icon" width="100">
 
-**Production release:** v191 — post notifications fetch the referenced post, comments and likes by ID, retaining cached content while loading and sharing updated activity with the feed. Includes the v189 smooth Map / Beach navigation and synchronized session catalogue.
+**Production release:** v193 — consistent region-aware session planning from Map and Sessions. Changing the header region updates the dependent sport and spot selectors while preserving the entered date, local time and message. Includes the v191 targeted notification refresh, smooth navigation and synchronized sessions.
 
 Production uses the official domain, production Supabase project and existing rider accounts. Google sign-in is public; Cloudflare-managed DNS points to GitHub Pages with enforced HTTPS. The legacy production GitHub Pages URL is retained for compatibility. Public [Privacy Policy](https://12side.app/privacy.html) and [Terms of Service](https://12side.app/terms.html).
 
@@ -77,7 +77,7 @@ Users can delete their own posts and edit or delete their own comments. Comment 
 
 Sessions is both an outing-planning tool and a history of local sporting activity.
 
-- Plan a session at a compatible spot with a future date and time interpreted in the spot's time zone.
+- Plan a session at a compatible spot with a future date and time interpreted in the spot's time zone. Both Map and Sessions use the region selected in the header (Worldwide allows registered spots globally); a plan opened from a specific marker retains that spot until the region changes. Changing region preserves the entered date, local time and message, retains compatible selections and requires reselection when necessary.
 - Join or leave an active session, view registered rider profiles, share it, or cancel a session you organize.
 - Registration remains open until the end of the scheduled local calendar day, including after the planned start time; future sessions are joinable before that day.
 - The Sessions tab lists **Today & upcoming sessions** by earliest scheduled start, and past sessions by scheduled start descending (ten initially, more on demand). Region, Worldwide and My sessions filters are available.
@@ -196,7 +196,7 @@ Initial schema, security and seed scripts (`01`–`03`) are available in the DEV
 
 ### Session synchronization regression tests
 
-Run `node --test tests/*.test.cjs` from the repository root. The tests exercise the frontend session coordinator and activity refresh using mock data only; they do not connect to Supabase. The refresh tests cover cold loads, warm delayed and failed reads, keyed card updates and photo caching. Notification tests cover cached and missing posts, deletion, retry, expired auth, out-of-order reads and synchronization with a concurrent full refresh. They verify consistent region/marker/feed/badge output, membership changes, cancellation, sport filters, local midnight, history retention, failed reads, coalesced and superseded requests, and account changes.
+Run `node --test tests/*.test.cjs` from the repository root. The tests exercise the frontend session coordinator and activity refresh using mock data only; they do not connect to Supabase. The refresh tests cover cold loads, warm delayed and failed reads, keyed card updates and photo caching. Notification tests cover cached and missing posts, deletion, retry, expired auth, out-of-order reads and synchronization with a concurrent full refresh. Planner tests cover both entry points, pinned spots, regional sport and spot options, Worldwide, invalid choices, preservation of date/time and message, and interpreting that local time in the destination spot's timezone. They verify consistent region/marker/feed/badge output, membership changes, cancellation, sport filters, local midnight, history retention, failed reads, coalesced and superseded requests, and account changes.
 
 
 - `index.html`: app shell, navigation, dialogs, legal/help links and asset/version checker
