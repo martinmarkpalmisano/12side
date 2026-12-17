@@ -4,13 +4,15 @@
 
 <img src="12side-icon.png" alt="12side app icon" width="100">
 
-**Production release:** v197 — shared and notified sessions use the same live session catalogue as Map and Sessions; participant changes and cancellation stay synchronized, with targeted reads for older sessions and retry on read failures. Includes the v195 regional map framing fix and prior session planner, notification and activity improvements.
+**Production release:** v199 — resolve newly registered spots and their sport associations before publishing session snapshots or shared/notified session details. Update map and region choices in place; retain existing session data on failed reads and retry. Includes v197 canonical session details and prior fixes.
 
 Production uses the official domain, production Supabase project and existing rider accounts. Google sign-in is public; Cloudflare-managed DNS points to GitHub Pages with enforced HTTPS. The legacy production GitHub Pages URL is retained for compatibility. Public [Privacy Policy](https://12side.app/privacy.html) and [Terms of Service](https://12side.app/terms.html).
 
 ## Product vision
 
-**Find your spot. Find your crew.**
+**Informational relevance takes precedence over popularity.**
+
+What matters is how useful information is to riders in a particular place and time, not how popular its author is.
 
 12side is a map-first social platform for kitesurfing, surfing and wing sports. It helps riders discover relevant activity at local spots, share conditions and meet other riders without first building a network of followers.
 
@@ -221,7 +223,7 @@ Historical rollback references include `backup/v33` and `backup/v56` in producti
 ## Community pilot limitations and roadmap
 
 - No verified live presence, weather forecast, direct messaging, following or device push notifications.
-- Community posts refresh on request and selected lifecycle events. Session activity is refreshed every 30 seconds while the app is visible, and immediately after a successful session mutation. A shared session catalogue supplies every activity surface; historical sessions are fetched on demand. Real-time subscriptions are not implemented.
+- Community posts refresh on request and selected lifecycle events. Session activity is refreshed every 30 seconds while the app is visible, and immediately after a successful session mutation. A shared session catalogue supplies every activity surface; unknown referenced spot IDs and sport associations are resolved before publishing session rows, without recreating the map; historical sessions are fetched on demand. Real-time subscriptions are not implemented.
 - Community posts and session history are currently retrieved by the client; scalable geographic querying, server-side pagination and activity aggregation are future work.
 - Content reporting and broader moderation/abuse prevention remain priorities, alongside more complete multi-device and mobile end-to-end testing, privacy documentation review and reliable email delivery.
 - Spot information and planned activity are not safety advice. Always assess actual weather, sea conditions, local restrictions and personal ability before entering the water.
