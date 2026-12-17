@@ -4,7 +4,7 @@
 
 <img src="12side-icon.png" alt="12side app icon" width="100">
 
-**Production release:** v193 — consistent region-aware session planning from Map and Sessions. Changing the header region updates the dependent sport and spot selectors while preserving the entered date, local time and message. Includes the v191 targeted notification refresh, smooth navigation and synchronized sessions.
+**Production release:** v195 — the Map stays framed on the selected region when a sport has no compatible spots; incompatible markers remain hidden. Includes the v193 region-aware session planner, targeted notification refresh, smooth navigation and synchronized sessions.
 
 Production uses the official domain, production Supabase project and existing rider accounts. Google sign-in is public; Cloudflare-managed DNS points to GitHub Pages with enforced HTTPS. The legacy production GitHub Pages URL is retained for compatibility. Public [Privacy Policy](https://12side.app/privacy.html) and [Terms of Service](https://12side.app/terms.html).
 
@@ -24,7 +24,7 @@ The goal is not to maximize screen time, but to make time spent outside more con
 
 ### Map: discover relevant activity
 
-Map opens by default after login. Choose a region and sport to discover activity across all of its compatible spots, without having to tap an individual marker.
+Map opens by default after login. Choose a region and sport to discover activity across all of its compatible spots, without having to tap an individual marker. If no spots support the selected sport, the map remains framed on the registered spots of the selected region (or the worldwide catalogue) without showing incompatible markers. An empty catalogue uses a neutral world view.
 
 A spot's marker displays an **activity count**, not a rider count:
 
@@ -196,7 +196,7 @@ Initial schema, security and seed scripts (`01`–`03`) are available in the DEV
 
 ### Session synchronization regression tests
 
-Run `node --test tests/*.test.cjs` from the repository root. The tests exercise the frontend session coordinator and activity refresh using mock data only; they do not connect to Supabase. The refresh tests cover cold loads, warm delayed and failed reads, keyed card updates and photo caching. Notification tests cover cached and missing posts, deletion, retry, expired auth, out-of-order reads and synchronization with a concurrent full refresh. Planner tests cover both entry points, pinned spots, regional sport and spot options, Worldwide, invalid choices, preservation of date/time and message, and interpreting that local time in the destination spot's timezone. They verify consistent region/marker/feed/badge output, membership changes, cancellation, sport filters, local midnight, history retention, failed reads, coalesced and superseded requests, and account changes.
+Run `node --test tests/*.test.cjs` from the repository root. Map framing tests cover compatible and incompatible sports, regional and worldwide bounds, an empty catalogue, the explicit device position override and filtered markers. The tests exercise the frontend session coordinator and activity refresh using mock data only; they do not connect to Supabase. The refresh tests cover cold loads, warm delayed and failed reads, keyed card updates and photo caching. Notification tests cover cached and missing posts, deletion, retry, expired auth, out-of-order reads and synchronization with a concurrent full refresh. Planner tests cover both entry points, pinned spots, regional sport and spot options, Worldwide, invalid choices, preservation of date/time and message, and interpreting that local time in the destination spot's timezone. They verify consistent region/marker/feed/badge output, membership changes, cancellation, sport filters, local midnight, history retention, failed reads, coalesced and superseded requests, and account changes.
 
 
 - `index.html`: app shell, navigation, dialogs, legal/help links and asset/version checker
