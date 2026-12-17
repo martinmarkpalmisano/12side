@@ -4,7 +4,7 @@
 
 <img src="12side-icon.png" alt="12side app icon" width="100">
 
-**Production release:** v201 — warm geographic catalogue changes reconcile existing map markers, region/sport controls and activity cards in place. Keep valid selections, the map viewport, open comments and draft edits; gracefully fall back if a selection disappears. Includes v199 targeted session spot resolution and prior fixes.
+**Production release:** v203 — country-scoped geographic region identity across Map, Beach, sessions, region filters and both composers. Known aliases are normalized, geocoding still uses the rider-selected coordinates, and qualified region preferences are backwards-compatible. Apply migration 16 to enable fully qualified preference persistence and server-derived region keys.
 
 Production uses the official domain, production Supabase project and existing rider accounts. Google sign-in is public; Cloudflare-managed DNS points to GitHub Pages with enforced HTTPS. The legacy production GitHub Pages URL is retained for compatibility. Public [Privacy Policy](https://12side.app/privacy.html) and [Terms of Service](https://12side.app/terms.html).
 
@@ -193,6 +193,13 @@ Tracked SQL files are applied manually in the correct environment's SQL Editor; 
 | `15_session_registration_until_end_of_day.sql` | Registration until the spot's local end of day |
 
 Initial schema, security and seed scripts (`01`–`03`) are available in the DEV repository. Migration testing should use isolated accounts, including accounts with photos, sessions and comments. In particular, verify the self-deletion operation against disposable accounts and ensure an unaffected second account and previously issued tokens behave correctly.
+
+### Geographic identity migration (PROD 203)
+
+- Geoapify reverse geocoding still derives country, region and timezone from the selected map point; coordinates are unchanged. Country-scoped, canonical label keys are used because administrative codes may be missing, and legacy spots do not store provider codes. Known previously normalized aliases (Apulia/Puglia, Canary Islands/Gran Canaria) share a key. Other differently named aliases, or duplicate admin names within one country, require future curated reconciliation.
+- [`supabase/16_region_identity.sql`](supabase/16_region_identity.sql) was applied and validated in DEV before the production migration; all 25 existing production spots have a region key. The migration adds a generated spot key and a private qualified preference column. It does not change spot IDs, coordinates, posts or sessions.
+- Until migration 16 is installed, the frontend computes compatible keys locally, reads legacy preferences, and only saves a bare legacy name when it uniquely identifies a region. A legacy ambiguous or missing preference uses Worldwide until the rider chooses again.
+- The production migration must be installed before enabling qualified preference persistence. The DEV end-to-end preference check and the production spot backfill check passed before this release.
 
 ## Development and releases
 
